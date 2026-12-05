@@ -1,0 +1,18 @@
+FROM quay.io/fedora-ostree-desktops/silverblue:45@sha256:d46ab5fa317334d01b3dc1cfa6d6614dfd25461a1fd5b2920ab56fdbc971ce23
+
+RUN --mount=type=tmpfs,target=/run \
+    --mount=type=tmpfs,target=/tmp \
+    --mount=type=tmpfs,target=/var \
+    <<EOF
+set -xeuo pipefail
+
+dnf -y remove firefox
+dnf -y swap ptyxis gnome-console
+
+dnf clean all
+EOF
+
+LABEL containers.bootc 1
+LABEL ostree.bootable 1
+
+RUN bootc container lint --fatal-warnings
